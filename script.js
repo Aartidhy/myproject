@@ -4,6 +4,11 @@ function calculateLoan() {
   let interest = document.getElementById('interest').value / 100 / 12;
   let years = document.getElementById('years').value * 12;
 
+  if(!amount || !interest || !years){
+    document.getElementById('result').innerText = "Please fill all fields";
+    return;
+  }
+
   let emi = (amount * interest * Math.pow(1 + interest, years)) /
             (Math.pow(1 + interest, years) - 1);
 
@@ -12,7 +17,7 @@ function calculateLoan() {
 }
 
 
-/* Testimonial Slider */
+
 
 const testimonials = [
 
@@ -32,3 +37,10 @@ setInterval(() => {
   document.getElementById("testimonial").innerHTML = testimonials[i];
 
 }, 3000);
+
+
+
+
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("active");
+}
